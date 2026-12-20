@@ -632,7 +632,7 @@ function warmDetector(){
     if(!window.cocoSsd)await loadScript('vendor/coco-ssd.min.js');
     try{tf.enableProdMode()}catch(e){}
     det=await cocoSsd.load({base:'lite_mobilenet_v2',modelUrl:'models/ssd/model.json'});return det;
-  }catch(e){console.warn('detector off',e);return null}})();
+  }catch(e){console.warn('detector off',e);detP=null;return null}})();
   return detP;
 }
 document.addEventListener('pointerdown',()=>warmDetector(),{once:true,capture:true});
